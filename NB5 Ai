@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NB5 AI</title>
+<style>
+body {
+  background:#080d18;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:25px;
+}
+h1 {color:#00d5ff;font-size:40px}
+.box {
+  background:#151e30;
+  padding:22px;
+  border-radius:18px;
+  margin-top:25px;
+}
+input {
+  width:85%;
+  padding:15px;
+  border-radius:10px;
+  border:0;
+  margin:10px;
+}
+button {
+  background:#00bce5;
+  color:#00121b;
+  padding:13px 25px;
+  border:0;
+  border-radius:10px;
+  font-weight:bold;
+}
+#reply {margin-top:20px;line-height:2}
+</style>
+</head>
+<body>
+<h1>NB5 AI 🤖</h1>
+<p>مساعدك الذكي للبث المباشر</p>
+<div class="box">
+<h2>تجربة المحادثة</h2>
+<input id="msg" placeholder="اكتب تعليقاً...">
+<br>
+<button onclick="answer()">إرسال</button>
+<div id="reply">أنا NB5، جاهز أرد عليك!</div>
+</div>
+<script>
+function answer() {
+ let m=document.getElementById("msg").value;
+ let r="هلا والله! حياك الله في بث NB5 ❤️";
+ if(m.includes("اسم")) r="أنا NB5 AI، مساعد البث الذكي!";
+ if(m.includes("كيف")) r="أبشر، خلني أشرح لك!";
+ if(m.includes("سلام")) r="وعليكم السلام ورحمة الله!";
+ document.getElementById("reply").innerText=r;
+ let voice=new SpeechSynthesisUtterance(r);
+ voice.lang="ar-SA";
+ speechSynthesis.speak(voice);
+}
+</script>
+</body>
+</html>
